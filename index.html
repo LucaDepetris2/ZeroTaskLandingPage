@@ -9,6 +9,17 @@
 <meta property="og:title" content="ZeroTask · No más trabajo manual">
 <meta property="og:description" content="Automatización con IA para distribuidoras: pedidos por WhatsApp, precios, facturas, cobranzas y reportes.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://zerotask.com.ar/">
+<meta property="og:image" content="https://zerotask.com.ar/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ZeroTask · No más trabajo manual. Automatización con IA para distribuidoras.">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ZeroTask · No más trabajo manual">
+<meta name="twitter:description" content="Automatización con IA para distribuidoras: pedidos por WhatsApp, precios, facturas, cobranzas y reportes.">
+<meta name="twitter:image" content="https://zerotask.com.ar/og-image.png">
+<link rel="canonical" href="https://zerotask.com.ar/">
 <meta name="theme-color" content="#0B1433">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +47,7 @@ a{color:inherit}
 a:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 
 /* Logo: propuesta 1 "Cero que es check" (isotipo en línea + nombre en Outfit) */
-.brand{display:inline-flex;align-items:center;gap:8px;font:700 26px "Outfit","Red Hat Display",sans-serif;text-decoration:none;color:#fff;line-height:1}
+.brand{display:inline-flex;flex:none;align-items:center;gap:8px;font:700 26px "Outfit","Red Hat Display",sans-serif;text-decoration:none;color:#fff;line-height:1}
 .brand svg{width:34px;height:34px;flex:none}
 .brand em{font-style:normal;font-weight:400;color:var(--yel)}
 
@@ -46,7 +57,21 @@ nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
 nav ul a{text-decoration:none;color:var(--soft);font-size:15px}
 nav ul a:hover{color:var(--ink)}
 nav .btn{min-height:44px;padding:0 20px;font-size:15px}
-@media(max-width:900px){nav ul{display:none}nav .btn{margin-left:auto}}
+.menu{display:none;flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--panel);color:var(--ink);cursor:pointer;place-items:center;padding:0}
+.menu svg{width:22px;height:22px}
+.menu .x,nav.open .menu .bars{display:none}
+nav.open .menu .x{display:block}
+.menu:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media(max-width:900px){
+  nav .wrap{gap:12px}
+  nav .btn{margin-left:auto}
+  .menu{display:grid}
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:6px max(5vw,16px) 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav.open ul{display:flex}
+  nav ul li+li{border-top:1px solid var(--line)}
+  nav ul a{display:block;padding:14px 0;font-size:17px;color:var(--ink)}
+}
+@media(max-width:380px){nav .wrap{gap:8px;padding-inline:12px}.brand{font-size:22px}.brand svg{width:28px;height:28px}nav .btn{padding:0 12px;font-size:14px}}
 
 /* Hero */
 .hero{padding-top:clamp(40px,6vw,80px)}
@@ -62,10 +87,10 @@ nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 .count{font:900 clamp(64px,9vw,104px)/.8 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums;color:var(--bg)}
 .count small{display:block;font:700 13px "Red Hat Text",sans-serif;text-align:right;color:#4a5384;margin-top:8px}
 .todo ul{list-style:none;margin:0;padding:0}
-.todo li{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px dashed #cfd5ee;font-size:17px;font-weight:500}
+.todo li{position:relative;padding:13px 0 13px 38px;border-bottom:1px dashed #cfd5ee;font-size:17px;font-weight:500}
 .todo li:last-child{border-bottom:0}
-.todo li i{flex:none;width:24px;height:24px;border-radius:7px;border:2.5px solid var(--bg);display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:900;color:transparent;transition:background .3s,color .3s}
-.todo li span{background:linear-gradient(var(--yel),var(--yel)) no-repeat 0 58%/0% 46%;transition:background-size .55s ease,color .3s;padding:0 2px}
+.todo li i{position:absolute;left:0;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:7px;border:2.5px solid var(--bg);display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:900;color:transparent;transition:background .3s,color .3s}
+.todo li span{background:linear-gradient(var(--yel),var(--yel)) no-repeat 0 58%/0% 46%;transition:background-size .55s ease,color .3s;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .todo li.done i{background:var(--bg);color:var(--yel)}
 .todo li.done span{background-size:100% 46%;text-decoration:line-through;text-decoration-thickness:2px;color:#4a5384}
 .todo .foot{margin-top:14px;font:700 15px "Red Hat Text",sans-serif;color:#2f8f94;min-height:24px}
@@ -167,13 +192,14 @@ footer{padding:30px max(5vw,16px);color:var(--soft);font-size:15px;display:flex;
 <nav>
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="ZeroTask, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="30" cy="32" rx="19" ry="25" fill="none" stroke="#fff" stroke-width="7"/><path d="M20 33 L30 43 L56 12" fill="none" stroke="#F7E463" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Zero<em>Task</em></a>
-    <ul>
+    <ul id="menu-links">
       <li><a href="#ejemplo">Cómo funciona</a></li>
       <li><a href="#servicios">Qué automatizamos</a></li>
       <li><a href="#calculadora">Calculadora</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
     </ul>
     <a class="btn y" href="#contacto" data-wa>Escribinos</a>
+    <button class="menu" type="button" aria-controls="menu-links" aria-expanded="false" aria-label="Abrir menú"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   </div>
 </nav>
 
@@ -354,6 +380,14 @@ footer{padding:30px max(5vw,16px);color:var(--soft);font-size:15px;display:flex;
   else sm.classList.add("empty");
 
   document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* Menú en celular */
+  const nav = document.querySelector("nav"), menu = nav.querySelector(".menu");
+  const setMenu = open => { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); menu.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú"); };
+  menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  nav.querySelectorAll("ul a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); } });
+  document.addEventListener("click", e => { if (!nav.contains(e.target)) setMenu(false); });
 
   /* Lista que se tacha sola */
   const items = [...document.querySelectorAll("#todo li")];
