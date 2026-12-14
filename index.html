@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroTask · No más trabajo manual</title>
+<meta name="claude:search" content="Landing page en español de ZeroTask, una empresa que automatiza con inteligencia artificial el trabajo manual de distribuidoras: pedidos por WhatsApp, listas de precios, facturas, cobranzas y reportes. Fondo azul marino con acentos amarillo y turquesa, una lista de tareas que se tachan sola, un ejemplo de pedido tomado de noche y una calculadora de horas de trabajo manual.">
+<meta name="description" content="ZeroTask automatiza con inteligencia artificial el trabajo manual de tu distribuidora: pedidos por WhatsApp, precios y stock, facturas, cobranzas y reportes.">
+<meta property="og:title" content="ZeroTask · No más trabajo manual">
+<meta property="og:description" content="Automatización con IA para distribuidoras: pedidos por WhatsApp, precios, facturas, cobranzas y reportes.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B1433">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--deep:#070d24;--panel:#131f4d;--line:#25336a;--ink:#f4f6ff;--soft:#b9c2e6;--yel:#f7e463;--teal:#4fc1c6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;line-height:1.05}
+h1{font-size:clamp(44px,8vw,96px);font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.6vw,52px);font-weight:900;max-width:20ch}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);font-size:clamp(17px,1.7vw,21px);max-width:58ch}
+.note{font-size:14px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;border:0;cursor:pointer}
+.btn.y{background:var(--yel);color:var(--bg)}
+.btn.o{box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}
+.btn.n{background:var(--bg);color:var(--ink)}
+a:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* Logo: propuesta 1 "Cero que es check" (isotipo en línea + nombre en Outfit) */
+.brand{display:inline-flex;align-items:center;gap:8px;font:700 26px "Outfit","Red Hat Display",sans-serif;text-decoration:none;color:#fff;line-height:1}
+.brand svg{width:34px;height:34px;flex:none}
+.brand em{font-style:normal;font-weight:400;color:var(--yel)}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;min-height:68px;padding-inline:max(5vw,16px);max-width:none}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;color:var(--soft);font-size:15px}
+nav ul a:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:900px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* Hero */
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero .lead{margin:26px 0 34px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.todo{background:var(--ink);color:var(--bg);border-radius:24px;padding:clamp(22px,3vw,34px);transform:rotate(1.2deg);box-shadow:16px 18px 0 var(--deep)}
+.todo header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid #d9def2;padding-bottom:16px;margin-bottom:8px}
+.todo header b{font:700 15px "Red Hat Text",sans-serif;color:#4a5384;display:block}
+.todo header strong{font:900 22px "Red Hat Display",sans-serif}
+.count{font:900 clamp(64px,9vw,104px)/.8 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums;color:var(--bg)}
+.count small{display:block;font:700 13px "Red Hat Text",sans-serif;text-align:right;color:#4a5384;margin-top:8px}
+.todo ul{list-style:none;margin:0;padding:0}
+.todo li{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px dashed #cfd5ee;font-size:17px;font-weight:500}
+.todo li:last-child{border-bottom:0}
+.todo li i{flex:none;width:24px;height:24px;border-radius:7px;border:2.5px solid var(--bg);display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:900;color:transparent;transition:background .3s,color .3s}
+.todo li span{background:linear-gradient(var(--yel),var(--yel)) no-repeat 0 58%/0% 46%;transition:background-size .55s ease,color .3s;padding:0 2px}
+.todo li.done i{background:var(--bg);color:var(--yel)}
+.todo li.done span{background-size:100% 46%;text-decoration:line-through;text-decoration-thickness:2px;color:#4a5384}
+.todo .foot{margin-top:14px;font:700 15px "Red Hat Text",sans-serif;color:#2f8f94;min-height:24px}
+
+/* Strip */
+.strip{background:var(--yel);color:var(--bg);overflow:hidden;white-space:nowrap;padding:14px 0;font:900 clamp(20px,2.6vw,30px) "Red Hat Display",sans-serif}
+.strip div{display:inline-block;animation:slide 38s linear infinite}
+.strip s{text-decoration-thickness:3px;margin:0 18px;opacity:.85}
+.strip em{font-style:normal;margin:0 18px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Noche */
+.night .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.night h2{margin-top:14px}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:4px 14px;border-radius:999px;background:var(--panel);color:var(--teal)}
+.chat{background:var(--deep);border-radius:28px;padding:18px;border:1px solid var(--line);max-width:440px;width:100%;justify-self:center}
+.chat .top{display:flex;align-items:center;gap:12px;padding:6px 8px 16px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.chat .top i{width:38px;height:38px;border-radius:50%;border:4px solid var(--yel);flex:none}
+.chat .top b{display:block;font-size:16px}
+.chat .top small{color:var(--teal);font-size:13px}
+.msg{max-width:84%;padding:11px 15px;border-radius:16px;margin:8px 0;font-size:15.5px;line-height:1.45}
+.msg time{display:block;font-size:12px;opacity:.7;margin-top:4px;text-align:right}
+.in{background:var(--panel);border-bottom-left-radius:4px}
+.out{background:var(--teal);color:var(--bg);margin-left:auto;border-bottom-right-radius:4px}
+.out ul{margin:6px 0 0;padding-left:18px}
+.line{list-style:none;margin:36px 0 0;padding:0;border-left:3px solid var(--line)}
+.line li{position:relative;padding:0 0 26px 28px}
+.line li::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.line li:last-child::before{background:var(--yel);border-color:var(--yel)}
+.line time{font:900 22px "Red Hat Display",sans-serif;color:var(--yel);display:block}
+.line p{color:var(--soft)}
+@media(max-width:880px){.night .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Qué tachamos */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.card{background:var(--panel);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.card .was{color:var(--soft);font-size:15.5px;text-decoration:line-through;text-decoration-color:var(--yel);text-decoration-thickness:2px}
+.card p{color:var(--soft)}
+.card .k{font-size:13px;font-weight:700;color:var(--teal)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Calculadora */
+.calc{background:var(--teal);color:var(--bg)}
+.calc .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.calc .lead{color:#123a45;margin-top:16px}
+.fields{display:grid;gap:18px;margin-top:34px}
+.f label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:16px}
+.f output{font:900 20px "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--bg);margin:0;cursor:pointer}
+.res{background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(26px,4vw,44px)}
+.res b{display:block;font-size:16px;color:var(--soft);font-weight:500}
+.big{font:900 clamp(72px,11vw,140px)/.9 "Red Hat Display",sans-serif;color:var(--yel);font-variant-numeric:tabular-nums;margin:10px 0 6px}
+.res .sub{font-size:19px}
+.res .note{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:880px){.calc .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Cómo */
+.steps{margin-top:44px;display:grid;gap:12px}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center;border-top:1px solid var(--line);padding:22px 0}
+.step .n{font:900 56px/1 "Red Hat Display",sans-serif;color:var(--yel)}
+.step p{color:var(--soft)}
+@media(max-width:760px){.step{grid-template-columns:64px minmax(0,1fr);gap:8px 18px}.step .n{font-size:40px;grid-row:span 2}}
+
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.why div{border-top:4px solid var(--teal);padding-top:18px}
+.why p{color:var(--soft);margin-top:10px}
+@media(max-width:820px){.why{grid-template-columns:minmax(0,1fr)}}
+
+.faq{margin-top:36px;display:grid;gap:10px;max-width:880px}
+details{background:var(--panel);border-radius:16px;padding:0 22px}
+summary{cursor:pointer;min-height:60px;display:flex;align-items:center;font-weight:700;font-size:17px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;color:var(--yel);font-size:26px;padding-left:16px}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);padding-bottom:20px}
+
+/* Contacto */
+.cta{background:var(--yel);color:var(--bg)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.cta h2{font-size:clamp(40px,6vw,76px);max-width:14ch}
+.cta .lead{color:#3a3a1a;margin-top:18px}
+.slots{display:grid;gap:12px}
+.slot{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg);color:var(--ink);border-radius:18px;padding:20px 24px;text-decoration:none;min-height:76px}
+.slot b{display:block;font-size:14px;color:var(--soft);font-weight:500}
+.slot span{font:700 20px "Red Hat Display",sans-serif;overflow-wrap:anywhere}
+.slot .arr{font:900 26px "Red Hat Display",sans-serif;color:var(--yel);flex:none}
+.slot.empty span{color:var(--soft);font-weight:500;font-size:17px}
+.slot.empty .arr{display:none}
+@media(max-width:820px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+
+footer{padding:30px max(5vw,16px);color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center;background:var(--deep)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.strip div{animation:none}.todo li span,.todo li i{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="ZeroTask, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="30" cy="32" rx="19" ry="25" fill="none" stroke="#fff" stroke-width="7"/><path d="M20 33 L30 43 L56 12" fill="none" stroke="#F7E463" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Zero<em>Task</em></a>
+    <ul>
+      <li><a href="#ejemplo">Cómo funciona</a></li>
+      <li><a href="#servicios">Qué automatizamos</a></li>
+      <li><a href="#calculadora">Calculadora</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+    </ul>
+    <a class="btn y" href="#contacto" data-wa>Escribinos</a>
+  </div>
+</nav>
+
+<header class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>No más trabajo manual.</h1>
+      <p class="lead">Automatizamos con inteligencia artificial la operación de tu distribuidora: los pedidos que llegan por WhatsApp, las consultas de precio y stock, las facturas, las cobranzas y los reportes. Tu equipo deja de copiar y pegar y vuelve a vender.</p>
+      <div class="ctas">
+        <a class="btn y" href="#contacto" data-wa>Contanos qué tarea querés tachar</a>
+        <a class="btn o" href="#ejemplo">Ver un ejemplo</a>
+      </div>
+    </div>
+
+    <div class="todo" aria-label="Lista de tareas manuales de una distribuidora, que se van tachando">
+      <header>
+        <div><b>Pendientes de hoy</b><strong>Tu distribuidora</strong></div>
+        <div class="count" aria-live="polite"><span id="n">6</span><small>tareas manuales</small></div>
+      </header>
+      <ul id="todo">
+        <li><i>✓</i><span>Pasar a mano los pedidos de WhatsApp</span></li>
+        <li><i>✓</i><span>Contestar “¿tenés stock de…?” cuarenta veces</span></li>
+        <li><i>✓</i><span>Mandar la lista de precios nueva a cada cliente</span></li>
+        <li><i>✓</i><span>Cargar las facturas de proveedores</span></li>
+        <li><i>✓</i><span>Reclamar las facturas vencidas</span></li>
+        <li><i>✓</i><span>Armar el reporte de ventas del lunes</span></li>
+      </ul>
+      <p class="foot" id="foot"></p>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"><div>
+  <s>Cargar pedidos</s><em>●</em><s>Pasar precios</s><em>●</em><s>Tipear facturas</s><em>●</em><s>Perseguir cobranzas</s><em>●</em><s>Armar planillas</s><em>●</em><s>Responder lo mismo</s><em>●</em>
+  <s>Cargar pedidos</s><em>●</em><s>Pasar precios</s><em>●</em><s>Tipear facturas</s><em>●</em><s>Perseguir cobranzas</s><em>●</em><s>Armar planillas</s><em>●</em><s>Responder lo mismo</s><em>●</em>
+</div></div>
+
+<section class="band night" id="ejemplo">
+  <div class="wrap">
+    <div>
+      <span class="tag">Ejemplo de cómo funciona</span>
+      <h2>Son las 23:47. Tu distribuidora sigue tomando pedidos.</h2>
+      <p class="lead" style="margin-top:18px">Mientras todos duermen, un agente atiende el WhatsApp con tus precios y tu stock reales, arma el pedido y lo deja cargado para la mañana.</p>
+      <ol class="line">
+        <li><time>23:47</time><p>Un almacén escribe su pedido como lo escribe siempre, con abreviaturas y todo.</p></li>
+        <li><time>23:47</time><p>El agente lo entiende, revisa stock y precio de cada producto y propone un reemplazo si algo falta.</p></li>
+        <li><time>23:48</time><p>El cliente confirma y el pedido queda cargado en tu sistema o en tu planilla.</p></li>
+        <li><time>07:00</time><p>El depósito arranca con los pedidos de la noche listos para armar. Lo que el agente no supo resolver te espera marcado para una persona.</p></li>
+      </ol>
+    </div>
+
+    <div class="chat" role="img" aria-label="Ejemplo de conversación de WhatsApp en la que un cliente hace un pedido y el agente lo confirma">
+      <div class="top"><i></i><div><b>Tu distribuidora</b><small>responde al instante</small></div></div>
+      <div class="msg in">Hola! mandame 3 cj de aceite 1,5, 10 paq fideos tirabuzón y 2 cj de lavandina<time>23:47</time></div>
+      <div class="msg out">¡Hola! Te armo el pedido:
+        <ul><li>3 cajas de aceite 1,5 L</li><li>10 paquetes de fideos tirabuzón</li><li>2 cajas de lavandina 1 L</li></ul>
+        El tirabuzón no está hasta el jueves. ¿Te mando mostachol en su lugar?<time>23:47</time></div>
+      <div class="msg in">dale, mostachol<time>23:48</time></div>
+      <div class="msg out">Listo, pedido confirmado. Sale en el reparto de mañana.<time>23:48</time></div>
+      <p class="note" style="margin-top:12px;text-align:center">Conversación de ejemplo</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="servicios" style="padding-top:0">
+  <div class="wrap">
+    <h2>Lo que tachamos de tu lista</h2>
+    <p class="lead" style="margin-top:18px">Pensado para distribuidoras y mayoristas. Podés empezar por una sola tarea y sumar las demás cuando veas que funciona.</p>
+    <div class="grid">
+      <article class="card"><span class="k">Pedidos</span><h3>Pedidos por WhatsApp, cargados solos</h3><p class="was">Alguien copia cada mensaje al sistema, renglón por renglón.</p><p>El agente toma el pedido, valida productos, cantidades y precios, y lo deja cargado.</p></article>
+      <article class="card"><span class="k">Precios y stock</span><h3>Consultas respondidas al momento</h3><p class="was">Los vendedores contestan una y otra vez si hay stock y a cuánto está.</p><p>Cada cliente pregunta y recibe el precio y la disponibilidad al día, con su lista y sus condiciones.</p></article>
+      <article class="card"><span class="k">Listas de precios</span><h3>Aumentos comunicados sin planillas</h3><p class="was">Cada actualización es una tarde entera armando y mandando listas.</p><p>Cuando cambia un precio, cada cliente recibe lo que le corresponde, por el canal que usa.</p></article>
+      <article class="card"><span class="k">Documentos</span><h3>Facturas y remitos que se leen solos</h3><p class="was">Se tipean CUIT, importes, IVA y vencimientos a mano.</p><p>Leemos facturas de proveedores, cargamos los datos y comparamos remitos contra órdenes de compra.</p></article>
+      <article class="card"><span class="k">Cobranzas</span><h3>Recordatorios que salen a tiempo</h3><p class="was">Las vencidas se reclaman cuando alguien se acuerda.</p><p>Cada cliente recibe un aviso amable de su saldo, y vos ves quién respondió y quién no.</p></article>
+      <article class="card"><span class="k">Reportes</span><h3>Los números del negocio, sin armarlos</h3><p class="was">Cada lunes se juntan datos de tres lugares para un reporte.</p><p>Ventas por cliente, zona y vendedor, más alertas de stock mínimo, directo en tu WhatsApp o tu mail.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band calc" id="calculadora">
+  <div class="wrap">
+    <div>
+      <h2>¿Cuántas horas se van en trabajo manual?</h2>
+      <p class="lead">Mové los números según tu distribuidora y mirá cuánto tiempo de tu equipo se va en copiar, pegar y responder lo mismo.</p>
+      <div class="fields">
+        <div class="f"><label for="p">Pedidos que se cargan a mano por día <output for="p" id="po">40</output></label><input type="range" id="p" min="0" max="300" step="5" value="40"></div>
+        <div class="f"><label for="pm">Minutos para cargar cada pedido <output for="pm" id="pmo">4</output></label><input type="range" id="pm" min="1" max="20" step="1" value="4"></div>
+        <div class="f"><label for="c">Consultas de precio o stock por día <output for="c" id="co">30</output></label><input type="range" id="c" min="0" max="300" step="5" value="30"></div>
+        <div class="f"><label for="cm">Minutos por consulta <output for="cm" id="cmo">2</output></label><input type="range" id="cm" min="1" max="15" step="1" value="2"></div>
+        <div class="f"><label for="d">Días hábiles por mes <output for="d" id="do">22</output></label><input type="range" id="d" min="10" max="30" step="1" value="22"></div>
+      </div>
+    </div>
+    <div class="res" aria-live="polite">
+      <b>Tiempo por mes en estas dos tareas</b>
+      <div class="big"><span id="h">81</span> h</div>
+      <p class="sub">Son unas <strong id="j">10</strong> jornadas de 8 horas de alguien de tu equipo.</p>
+      <p class="note">Es una cuenta con los números que cargás, no un resultado prometido. En la primera charla la hacemos juntos con tus datos reales.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como">
+  <div class="wrap">
+    <h2>Cómo trabajamos</h2>
+    <p class="lead" style="margin-top:18px">Empezamos por una tarea, la ponemos a andar y recién después vemos qué sigue.</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Diagnóstico</h3><p>Vemos cómo se hace hoy la tarea en tu distribuidora y elegimos por dónde empezar.</p></div>
+      <div class="step"><span class="n">2</span><h3>Propuesta por escrito</h3><p>Qué vamos a armar, en qué plazo y cuánto cuesta, antes de arrancar.</p></div>
+      <div class="step"><span class="n">3</span><h3>Prueba con casos reales</h3><p>Lo probás con pedidos y documentos de tu negocio, y ajustamos hasta que funcione como esperás.</p></div>
+      <div class="step"><span class="n">4</span><h3>Puesta en marcha y seguimiento</h3><p>Lo conectamos a tus herramientas, le mostramos a tu equipo cómo usarlo y lo mantenemos al día.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Por qué ZeroTask</h2>
+    <div class="why">
+      <div><h3>No te cambiamos el sistema</h3><p>Trabajamos con lo que ya usás: tu WhatsApp, tus planillas, tu sistema de gestión y tu mail.</p></div>
+      <div><h3>Si no sabe, no inventa</h3><p>Cuando el agente no tiene la respuesta, le pasa la conversación a tu equipo con todo el contexto.</p></div>
+      <div><h3>Hablás con quien lo construye</h3><p>La persona que entiende tu problema es la misma que arma la solución.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="preguntas" style="padding-top:0">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Funciona con mi sistema de gestión?</summary><p>Si tu sistema permite importar o exportar datos, nos conectamos con él. Si no, trabajamos con planillas que tu equipo ya usa. Lo vemos en el diagnóstico.</p></details>
+      <details><summary>¿Y si un cliente pide algo raro o se enoja?</summary><p>El agente avisa que lo va a atender una persona y te pasa la conversación completa. Vos definís qué casos quedan siempre en manos de tu equipo.</p></details>
+      <details><summary>¿Necesito WhatsApp Business?</summary><p>Sí, el agente trabaja sobre WhatsApp Business. Si todavía no lo usás, te ayudamos a pasarte sin perder tus contactos.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Depende de la tarea y de cuántos sistemas haya que conectar. Después del diagnóstico te pasamos un presupuesto por escrito.</p></details>
+      <details><summary>¿Necesito saber de tecnología?</summary><p>No. Nos ocupamos de la parte técnica y le mostramos a tu equipo cómo usarlo en el día a día.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band cta" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2>¿Qué tarea querés tachar primero?</h2>
+      <p class="lead">Escribinos y coordinamos una charla corta para ver si la podemos automatizar.</p>
+    </div>
+    <div class="slots">
+      <a class="slot" id="slot-wa" href="#contacto"><div><b>WhatsApp</b><span id="wa-txt">Número a completar</span></div><span class="arr">→</span></a>
+      <a class="slot" id="slot-mail" href="#contacto"><div><b>Email</b><span id="mail-txt">Correo a completar</span></div><span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="brand" href="#inicio" aria-label="ZeroTask, volver al inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="30" cy="32" rx="19" ry="25" fill="none" stroke="#fff" stroke-width="7"/><path d="M20 33 L30 43 L56 12" fill="none" stroke="#F7E463" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Zero<em>Task</em></a>
+  <span>Automatización con inteligencia artificial para distribuidoras</span>
+  <span>Argentina · <span id="yr">2026</span></span>
+</footer>
+
+<script>
+{
+  /* ===== EDITAR ACÁ: datos de contacto =====
+     whatsapp: solo números, con código de país y sin el 15. Ejemplo de formato: "5491112345678"
+     whatsappVisible: cómo se muestra el número en la página
+     email: tu correo de contacto */
+  const CONTACTO = { whatsapp: "5491162903642", whatsappVisible: "+54 9 11 6290-3642", email: "luca.depetris@zerotask.com.ar" };
+  const MENSAJE = "Hola ZeroTask, quiero automatizar una tarea de mi distribuidora.";
+  /* ========================================= */
+
+  const wa = CONTACTO.whatsapp.replace(/\D/g, "");
+  const mail = CONTACTO.email.trim();
+  const waUrl = wa ? "https://wa.me/" + wa + "?text=" + encodeURIComponent(MENSAJE) : "";
+
+  for (const a of document.querySelectorAll("[data-wa]")) if (waUrl) { a.href = waUrl; a.target = "_blank"; a.rel = "noopener"; }
+
+  const sw = document.getElementById("slot-wa"), sm = document.getElementById("slot-mail");
+  if (waUrl) { sw.href = waUrl; sw.target = "_blank"; sw.rel = "noopener"; document.getElementById("wa-txt").textContent = CONTACTO.whatsappVisible || "+" + wa; }
+  else sw.classList.add("empty");
+  if (mail) { sm.href = "mailto:" + mail; document.getElementById("mail-txt").textContent = mail; }
+  else sm.classList.add("empty");
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* Lista que se tacha sola */
+  const items = [...document.querySelectorAll("#todo li")];
+  const n = document.getElementById("n"), foot = document.getElementById("foot");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finish = () => { foot.textContent = "Cero tareas manuales. Eso es ZeroTask."; };
+  if (still) { items.forEach(li => li.classList.add("done")); n.textContent = "0"; finish(); }
+  else {
+    let i = 0;
+    const tick = () => {
+      if (i < items.length) { items[i].classList.add("done"); i++; n.textContent = items.length - i; if (i === items.length) finish(); setTimeout(tick, 850); }
+      else setTimeout(() => { items.forEach(li => li.classList.remove("done")); n.textContent = items.length; foot.textContent = ""; i = 0; setTimeout(tick, 1200); }, 4200);
+    };
+    setTimeout(tick, 900);
+  }
+
+  /* Calculadora */
+  const ids = ["p", "pm", "c", "cm", "d"];
+  const calc = () => {
+    const v = Object.fromEntries(ids.map(k => [k, +document.getElementById(k).value]));
+    ids.forEach(k => { document.getElementById(k + "o").textContent = v[k]; });
+    const h = Math.round((v.p * v.pm + v.c * v.cm) * v.d / 60);
+    document.getElementById("h").textContent = h.toLocaleString("es-AR");
+    document.getElementById("j").textContent = Math.round(h / 8).toLocaleString("es-AR");
+  };
+  ids.forEach(k => document.getElementById(k).addEventListener("input", calc));
+  calc();
+}
+</script>
+</body>
+</html>
